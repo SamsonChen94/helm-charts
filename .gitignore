@@ -1,37 +1,83 @@
-# Ignore system env config.
-/.env
+## Ignore unused dependency charts
+charts/
+Chart.lock
 
-# Ignore Lokalise config
-.lokalise.cfg
-.lokalise.yml
+## Ignore helm chart testing artifacts
+values.schema.json.bak
+.compare/
 
-# Ignore the default SQLite database.
-/db/*.sqlite3
-/db/*.sqlite3-journal
+## Common backup files
+*.swp
+*.bak
+*.tmp
+*.orig
+*~
 
-# Ignore all logfiles and tempfiles.
-/log/*
-/tmp/*
-!/log/.keep
-!/tmp/.keep
-
-# Ignore mac custom file attributes config.
-.DS_Store
-
-# Ignore personal workspace setting
+## Various IDEs
+.project
+.idea/
+*.tmproj
 .vscode/
 
-# Ignore Docker volumes
+## Ignore OS specific thumbnail files
+.DS_Store
+Thumbs.db
+
+## Ignore Docker volumes
 docker/volumes/**
 
-# Ignore decrypted helm-secret files
+## Ignore decrypted helm-secret files
 **/*.yaml.dec
 
-# Ignore terraform temp files
+## Ignore terraform temp files
 .terraform
 *.tfstate
 *.tfstate.backup
 .terragrunt-cache
 
-# Ignore test snapshots
-tests/__snapshot__
+## Ignore all logfiles and tempfiles
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+
+## Ignore Lokalise config
+.lokalise.cfg
+.lokalise.yml
+
+## Ignore the default SQLite database
+/db/*.sqlite3
+/db/*.sqlite3-journal
+
+## Ignore python runtime and testing files
+__pycache__/
+venv/
+.pytest_cache/
+
+## Ignore JavaScript/TypeScript files unused in this project
+.env*
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+dist/
+lib-browser/
+out/
+
+## Ignore Golang specific files unused in this project
+bin/
+vendor/ 
+*.out
+*.test
+/debug
+
+## Ignore Java specific files unused in this project
+*.class
+*.jar
+*.war
+*.ear
+target/
+.gradle/
+build/
+*.db

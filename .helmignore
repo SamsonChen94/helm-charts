@@ -1,21 +1,20 @@
-## Patterns to ignore when building packages.
-## This supports shell glob matching, relative path matching, and
-## negation (prefixed with !). Only one pattern per line.
+## Ignore Helm unit test
+tests/
 
-## Apple macOS custom attributes file
-.DS_Store
-
-## Common VCS directory and files
+## Ignore git files
 .git/
 .gitignore
-.bzr/
-.bzrignore
-.hg/
-.hgignore
-.svn/
+
+## Ignore documentation files
 README.md
-LICENSE
-docs/
+
+## Ignore unused dependency charts
+charts/
+Chart.lock
+
+## Ignore helm chart testing artifacts
+values.schema.json.bak
+.compare/
 
 ## Common backup files
 *.swp
@@ -30,8 +29,65 @@ docs/
 *.tmproj
 .vscode/
 
-## Helm unit test
-tests/
+## Ignore OS specific thumbnail files
+.DS_Store
+Thumbs.db
 
-## Helm script
-helm.sh
+## Ignore Docker volumes
+docker/volumes/**
+
+## Ignore decrypted helm-secret files
+**/*.yaml.dec
+
+## Ignore terraform temp files
+.terraform
+*.tfstate
+*.tfstate.backup
+.terragrunt-cache
+
+## Ignore all logfiles and tempfiles
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+
+## Ignore Lokalise config
+.lokalise.cfg
+.lokalise.yml
+
+## Ignore the default SQLite database
+/db/*.sqlite3
+/db/*.sqlite3-journal
+
+## Ignore python runtime and testing files
+__pycache__/
+venv/
+.pytest_cache/
+
+## Ignore JavaScript/TypeScript files unused in this project
+.env*
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.eslintcache
+dist/
+lib-browser/
+out/
+
+## Ignore Golang specific files unused in this project
+bin/
+vendor/ 
+*.out
+*.test
+/debug
+
+## Ignore Java specific files unused in this project
+*.class
+*.jar
+*.war
+*.ear
+target/
+.gradle/
+build/
+*.db
